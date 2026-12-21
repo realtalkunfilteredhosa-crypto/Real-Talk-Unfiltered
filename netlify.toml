@@ -1,0 +1,32 @@
+[build]
+  publish = "."
+
+[[redirects]]
+  from = "/about us.html"
+  to = "/about-us/"
+  status = 301
+
+[[redirects]]
+  from = "/About Us.html"
+  to = "/about-us/"
+  status = 301
+
+[[redirects]]
+  from = "/about our topic.html"
+  to = "/about-our-topic/"
+  status = 301
+
+[[redirects]]
+  from = "/About Our Topic.html"
+  to = "/about-our-topic/"
+  status = 301
+
+[[redirects]]
+  from = "/sources  _.html"
+  to = "/sources/"
+  status = 301
+
+[[redirects]]
+  from = "/Sources   .html"
+  to = "/sources/"
+  status = 301
