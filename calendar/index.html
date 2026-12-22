@@ -15,14 +15,39 @@
   <main class="wrap" id="main">
     <div class="folio micro"><span><span class="spark" aria-hidden="true"></span> The Student Wellness Campaign</span><span>04 / Calendar</span></div>
     <section class="page-hero">
-      <div><p class="eyebrow">Campaign dates</p><h1>Our <em>calendar.</em></h1><p class="lede">Check here for dates for Real Talk: Unfiltered activities.</p></div>
+      <div><p class="eyebrow">Campaign dates</p><h1>Our <em>calendar.</em></h1><p class="lede">Browse our posting schedule. Choose a day to see what we shared on each social platform and open the original post.</p></div>
       <figure class="chapter-board ">
       <figcaption class="board-label micro"><span class="spark" aria-hidden="true"></span> Original cover</figcaption><svg class="orbit-art" viewBox="0 0 480 310" fill="none" aria-hidden="true" preserveAspectRatio="none"><ellipse cx="240" cy="150" rx="208" ry="99" transform="rotate(-19 240 150)" stroke="currentColor" stroke-dasharray="3 5"/><circle cx="56" cy="213" r="5" fill="currentColor"/><path d="M395 235h16m-8-8v16M92 57h16m-8-8v16" stroke="currentColor"/></svg>
       <img src="/assets/calendar-cover.webp" alt="">
       <span class="board-spark" aria-hidden="true"><span class="spark" aria-hidden="true"></span></span>
     </figure>
     </section>
-    <section class="section panel tint"><p class="eyebrow">Dates board</p><h2>No dates are listed yet.</h2><p>Visit the events page for activity information or follow the campaign on Instagram.</p><div class="actions"><a class="button" href="/events/">Browse events <span class="arrow" aria-hidden="true">↗</span></a><a class="button secondary" href="https://www.instagram.com/realtalkunfiltered_hosa">Follow on Instagram <span class="arrow" aria-hidden="true">↗</span></a></div></section>
+    <section class="section posting-schedule" aria-labelledby="schedule-heading">
+      <div class="section-heading">
+        <div><p class="eyebrow">From our socials</p><h2 id="schedule-heading">The posting <em>schedule.</em></h2></div>
+        <p>Pick a day to see every post we shared across our platforms.</p>
+      </div>
+      <div class="schedule-layout">
+        <div class="calendar-panel" aria-label="Posting schedule calendar">
+          <div class="calendar-toolbar">
+            <button class="calendar-nav" id="previous-month" type="button" aria-label="Previous month">←</button>
+            <h3 id="calendar-month" aria-live="polite"></h3>
+            <button class="calendar-nav" id="next-month" type="button" aria-label="Next month">→</button>
+          </div>
+          <div class="calendar-weekdays" aria-hidden="true">
+            <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+          </div>
+          <div class="calendar-days" id="calendar-days" role="group" aria-label="Choose a day"></div>
+          <p class="calendar-legend"><span aria-hidden="true"></span> Day with posts</p>
+        </div>
+        <aside class="schedule-detail" aria-live="polite" aria-labelledby="selected-date">
+          <p class="eyebrow">Selected day</p>
+          <h3 id="selected-date"></h3>
+          <div id="day-posts"></div>
+          <blockquote class="calendar-quote">“One day, you’ll look back and see how brave you were for asking for help.”</blockquote>
+        </aside>
+      </div>
+    </section>
   </main>
   <footer class="site-footer">
   <div class="wrap footer-main">
@@ -32,5 +57,6 @@
   </div>
   <div class="wrap footer-bottom micro"><span>Real Talk: Unfiltered / HOSA</span><span>Made by students, for students.</span></div>
 </footer>
+<script src="/assets/content-calendar.js" defer></script>
 </body>
 </html>

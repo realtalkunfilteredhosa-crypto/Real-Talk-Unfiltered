@@ -1,0 +1,157 @@
+// Add one entry per post. Dates use YYYY-MM-DD; thumbnail is optional.
+const posts = [
+  // { date: "2026-12-20", platform: "Instagram", title: "Video title", type: "Video", url: "https://www.instagram.com/reel/...", thumbnail: "/assets/post-cover.webp" },
+];
+
+const monthLabel = document.querySelector("#calendar-month");
+const daysContainer = document.querySelector("#calendar-days");
+const selectedDateLabel = document.querySelector("#selected-date");
+const dayPostsContainer = document.querySelector("#day-posts");
+const previousMonthButton = document.querySelector("#previous-month");
+const nextMonthButton = document.querySelector("#next-month");
+
+const today = new Date();
+let displayedMonth = new Date(today.getFullYear(), today.getMonth(), 1);
+let selectedDate = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+
+const monthFormatter = new Intl.DateTimeFormat("en", { month: "long", year: "numeric" });
+const dateFormatter = new Intl.DateTimeFormat("en", { weekday: "long", month: "long", day: "numeric", year: "numeric" });
+
+function dateKey(date) {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
+}
+
+function postsForDate(date) {
+  return posts.filter((post) => post.date === dateKey(date));
+}
+
+function renderPosts(date) {
+  selectedDateLabel.textContent = dateFormatter.format(date);
+  dayPostsContainer.replaceChildren();
+
+  const matchingPosts = postsForDate(date);
+  if (matchingPosts.length === 0) {
+    const emptyState = document.createElement("div");
+    emptyState.className = "schedule-empty";
+    const message = document.createElement("p");
+    message.textContent = "No posts are listed for this day.";
+    const hint = document.createElement("p");
+    hint.textContent = "Choose another day to browse the schedule.";
+    emptyState.append(message, hint);
+    dayPostsContainer.append(emptyState);
+    return;
+  }
+
+  const postList = document.createElement("div");
+  postList.className = "post-list";
+  matchingPosts.forEach((post) => {
+    const card = document.createElement("article");
+    card.className = "post-card";
+    const header = document.createElement("div");
+    header.className = "post-card-header";
+    const platform = document.createElement("span");
+    platform.className = "platform-tag";
+    platform.textContent = post.platform;
+    header.append(platform);
+    if (post.type) {
+      const type = document.createElement("span");
+      type.className = "post-type";
+      type.textContent = post.type;
+      header.append(type);
+    }
+
+    const title = document.createElement("h4");
+    title.textContent = post.title;
+    const link = document.createElement("a");
+    link.className = "post-link";
+    link.href = post.url;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.append(document.createTextNode("View original post "));
+    const arrow = document.createElement("span");
+    arrow.className = "arrow";
+    arrow.setAttribute("aria-hidden", "true");
+    arrow.textContent = "↗";
+    link.append(arrow);
+    card.append(header, title, link);
+    postList.append(card);
+  });
+  dayPostsContainer.append(postList);
+}
+
+function renderCalendar() {
+  monthLabel.textContent = monthFormatter.format(displayedMonth);
+  daysContainer.replaceChildren();
+
+  const year = displayedMonth.getFullYear();
+  const month = displayedMonth.getMonth();
+  const firstWeekday = new Date(year, month, 1).getDay();
+  const daysInMonth = new Date(year, month + 1, 0).getDate();
+  const cellCount = Math.ceil((firstWeekday + daysInMonth) / 7) * 7;
+
+  for (let cell = 0; cell < cellCount; cell += 1) {
+    const dayNumber = cell - firstWeekday + 1;
+    if (dayNumber < 1 || dayNumber > daysInMonth) {
+      const blank = document.createElement("span");
+      blank.className = "calendar-empty-day";
+      blank.setAttribute("aria-hidden", "true");
+      daysContainer.append(blank);
+      continue;
+    }
+
+    const date = new Date(year, month, dayNumber);
+    const datePosts = postsForDate(date);
+    const dayButton = document.createElement("button");
+    dayButton.className = "calendar-day";
+    dayButton.type = "button";
+    const number = document.createElement("span");
+    number.className = "day-number";
+    number.textContent = String(dayNumber).padStart(2, "0");
+    dayButton.append(number);
+    if (datePosts.length) {
+      const preview = document.createElement("span");
+      preview.className = "day-post-preview";
+      preview.textContent = datePosts[0].title;
+      dayButton.append(preview);
+      if (datePosts[0].thumbnail) {
+        const thumbnail = document.createElement("img");
+        thumbnail.className = "calendar-day-thumb";
+        thumbnail.src = datePosts[0].thumbnail;
+        thumbnail.alt = "";
+        thumbnail.loading = "lazy";
+        dayButton.append(thumbnail);
+      }
+      if (datePosts.length > 1) {
+        const count = document.createElement("span");
+        count.className = "day-post-count";
+        count.textContent = `+${datePosts.length - 1} more`;
+        dayButton.append(count);
+      }
+    }
+    dayButton.setAttribute("aria-label", `${dateFormatter.format(date)}${datePosts.length ? `, ${datePosts.length} ${datePosts.length === 1 ? "post" : "posts"}` : ""}`);
+    dayButton.setAttribute("aria-pressed", String(dateKey(date) === dateKey(selectedDate)));
+    if (datePosts.length) dayButton.classList.add("has-posts");
+    if (dateKey(date) === dateKey(today)) dayButton.classList.add("is-today");
+    dayButton.addEventListener("click", () => {
+      selectedDate = date;
+      renderCalendar();
+      renderPosts(selectedDate);
+    });
+    daysContainer.append(dayButton);
+  }
+}
+
+function changeMonth(offset) {
+  displayedMonth = new Date(displayedMonth.getFullYear(), displayedMonth.getMonth() + offset, 1);
+  selectedDate = new Date(displayedMonth.getFullYear(), displayedMonth.getMonth(), 1);
+  renderCalendar();
+  renderPosts(selectedDate);
+}
+
+previousMonthButton.addEventListener("click", () => changeMonth(-1));
+nextMonthButton.addEventListener("click", () => changeMonth(1));
+renderCalendar();
+renderPosts(selectedDate);
