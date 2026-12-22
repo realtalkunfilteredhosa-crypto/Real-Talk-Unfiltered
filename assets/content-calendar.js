@@ -1,6 +1,23 @@
-// Add one entry per post. Dates use YYYY-MM-DD; thumbnail is optional.
+// The labels below come from the supplied December 2026 calendar image.
 const posts = [
-  // { date: "2026-12-20", platform: "Instagram", title: "Video title", type: "Video", url: "https://www.instagram.com/reel/...", thumbnail: "/assets/post-cover.webp" },
+  { date: "2026-12-06", title: "Group introduction!", type: "Campaign post", thumbnail: "/assets/team-cover.webp" },
+  { date: "2026-12-07", title: "Kiana introduction", type: "Team introduction", thumbnail: "/assets/kiana.webp" },
+  { date: "2026-12-08", title: "Alyssa introduction", type: "Team introduction", thumbnail: "/assets/alyssa.webp" },
+  { date: "2026-12-09", title: "Zachary introduction", type: "Team introduction", thumbnail: "/assets/zachary.webp" },
+  { date: "2026-12-10", title: "Deldar introduction", type: "Team introduction", thumbnail: "/assets/deldar.webp" },
+  { date: "2026-12-11", title: "Diana introduction", type: "Team introduction", thumbnail: "/assets/diana.webp" },
+  { date: "2026-12-12", title: "Claire introduction", type: "Team introduction", thumbnail: "/assets/claire.webp" },
+  { date: "2026-12-13", title: "Academic burnout?", type: "Campaign post", thumbnail: "/assets/research-cover.webp" },
+  { date: "2026-12-14", title: "Our posting plan", type: "Campaign post", thumbnail: "/assets/calendar-cover.webp" },
+  { date: "2026-12-15", title: "Life with them", type: "Campaign post" },
+  { date: "2026-12-16", title: "Preparation day", type: "Campaign activity" },
+  { date: "2026-12-17", title: "Preparation day", type: "Campaign activity" },
+  { date: "2026-12-18", title: "Risk and protective factors", type: "Campaign post", thumbnail: "/assets/research-cover.webp" },
+  { date: "2026-12-20", platform: "Instagram", title: "Video", type: "Video" },
+  { date: "2026-12-21", title: "Details coming soon", type: "Campaign post" },
+  { date: "2026-12-23", title: "Meeting", type: "Campaign activity" },
+  { date: "2026-12-25", title: "Details coming soon", type: "Campaign post" },
+  { date: "2026-12-31", title: "Details coming soon", type: "Campaign post" },
 ];
 
 const monthLabel = document.querySelector("#calendar-month");
@@ -54,7 +71,7 @@ function renderPosts(date) {
     header.className = "post-card-header";
     const platform = document.createElement("span");
     platform.className = "platform-tag";
-    platform.textContent = post.platform;
+    platform.textContent = post.platform || "Platform not listed";
     header.append(platform);
     if (post.type) {
       const type = document.createElement("span");
@@ -65,18 +82,26 @@ function renderPosts(date) {
 
     const title = document.createElement("h4");
     title.textContent = post.title;
-    const link = document.createElement("a");
-    link.className = "post-link";
-    link.href = post.url;
-    link.target = "_blank";
-    link.rel = "noopener noreferrer";
-    link.append(document.createTextNode("View original post "));
-    const arrow = document.createElement("span");
-    arrow.className = "arrow";
-    arrow.setAttribute("aria-hidden", "true");
-    arrow.textContent = "↗";
-    link.append(arrow);
-    card.append(header, title, link);
+    card.append(header, title);
+    if (post.url) {
+      const link = document.createElement("a");
+      link.className = "post-link";
+      link.href = post.url;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.append(document.createTextNode("View original post "));
+      const arrow = document.createElement("span");
+      arrow.className = "arrow";
+      arrow.setAttribute("aria-hidden", "true");
+      arrow.textContent = "↗";
+      link.append(arrow);
+      card.append(link);
+    } else {
+      const pending = document.createElement("p");
+      pending.className = "post-pending";
+      pending.textContent = post.platform ? "Direct post link not added yet." : "Platform and direct post link not listed yet.";
+      card.append(pending);
+    }
     postList.append(card);
   });
   dayPostsContainer.append(postList);
