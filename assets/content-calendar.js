@@ -1,6 +1,8 @@
 // The labels below come from the supplied December 2026 calendar image.
 const posts = [
-  { date: "2026-12-06", title: "Group introduction!", type: "Campaign post", thumbnail: "/assets/team-cover.webp" },
+  { date: "2026-12-06", platform: "Instagram", title: "Group introduction!", type: "Campaign post", url: "https://www.instagram.com/p/Dgn_BDNkXco/?utm_source=ig_web_copy_link&gwpx=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==", thumbnail: "/assets/team-cover.webp" },
+  { date: "2026-12-06", platform: "TikTok", title: "Group introduction!", type: "Campaign post", url: "https://www.tiktok.com/@realtalkunfiltered_hosa/photo/7716338699872521490?is_from_webapp=1&sender_device=pc&web_id=7710412975547418118" },
+  { date: "2026-12-06", platform: "YouTube", title: "Group introduction!", type: "Community post", url: "https://youtube.com/post/Ugkx7_lZN9is19AnPt3rshF8lxJAfKxeQkY_?si=e91ELvYe1cdwlOK1" },
   { date: "2026-12-07", title: "Kiana introduction", type: "Team introduction", thumbnail: "/assets/kiana.webp" },
   { date: "2026-12-08", title: "Alyssa introduction", type: "Team introduction", thumbnail: "/assets/alyssa.webp" },
   { date: "2026-12-09", title: "Zachary introduction", type: "Team introduction", thumbnail: "/assets/zachary.webp" },
