@@ -47,6 +47,37 @@ function postsForDate(date) {
   return posts.filter((post) => post.date === dateKey(date));
 }
 
+function platformIcon(platform) {
+  const icon = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  icon.setAttribute("viewBox", "0 0 24 24");
+  icon.setAttribute("aria-hidden", "true");
+  icon.setAttribute("focusable", "false");
+
+  const shapes = {
+    instagram: [
+      ["rect", { x: "3", y: "3", width: "18", height: "18", rx: "5", fill: "none", stroke: "currentColor", "stroke-width": "2" }],
+      ["circle", { cx: "12", cy: "12", r: "4", fill: "none", stroke: "currentColor", "stroke-width": "2" }],
+      ["circle", { cx: "17.5", cy: "6.5", r: "1.25", fill: "currentColor" }],
+    ],
+    tiktok: [
+      ["path", { d: "M19.6 6.7a4.8 4.8 0 0 1-3.8-4.1V2h-3.5v13.7a2.9 2.9 0 1 1-2.9-2.9c.2 0 .4 0 .6.1v-3.6a6.5 6.5 0 1 0 5.9 6.4V9.5a8.3 8.3 0 0 0 4.9 1.6V7.5c-.4 0-.8-.1-1.2-.2z", fill: "currentColor" }],
+    ],
+    youtube: [
+      ["rect", { x: "2", y: "5", width: "20", height: "14", rx: "4", fill: "currentColor" }],
+      ["path", { d: "m10 9 5 3-5 3z", fill: "var(--paper)" }],
+    ],
+  };
+  const platformShapes = shapes[platform.toLowerCase()];
+  if (!platformShapes) return null;
+
+  platformShapes.forEach(([tagName, attributes]) => {
+    const shape = document.createElementNS("http://www.w3.org/2000/svg", tagName);
+    Object.entries(attributes).forEach(([name, value]) => shape.setAttribute(name, value));
+    icon.append(shape);
+  });
+  return icon;
+}
+
 function renderPosts(date) {
   selectedDateLabel.textContent = dateFormatter.format(date);
   dayPostsContainer.replaceChildren();
@@ -73,7 +104,13 @@ function renderPosts(date) {
     header.className = "post-card-header";
     const platform = document.createElement("span");
     platform.className = "platform-tag";
-    platform.textContent = post.platform || "Platform not listed";
+    if (post.platform) {
+      const icon = platformIcon(post.platform);
+      if (icon) platform.append(icon);
+    }
+    const platformName = document.createElement("span");
+    platformName.textContent = post.platform || "Platform not listed";
+    platform.append(platformName);
     header.append(platform);
     if (post.type) {
       const type = document.createElement("span");
