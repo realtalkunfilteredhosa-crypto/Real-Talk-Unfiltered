@@ -164,7 +164,7 @@ function renderPosts(date) {
       arrow.textContent = "↗";
       link.append(arrow);
       card.append(link);
-    } else {
+    } else if (post.type !== "Campaign activity") {
       const pending = document.createElement("p");
       pending.className = "post-pending";
       pending.textContent = post.platform ? "Direct post link not added yet." : "Platform and direct post link not listed yet.";
