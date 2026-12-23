@@ -35,6 +35,36 @@
       </div>
     </section>
     <aside class="field-note" aria-label="A note from the team"><span class="micro"><span class="spark" aria-hidden="true"></span> Pinned note</span><p>One day, you’ll look back and see how brave you were for asking for help.</p><a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=realtalk.unfilteredhosa@gmail.com" target="_blank" rel="noopener">Reach out to us <span class="arrow" aria-hidden="true">↗</span></a></aside>
+    <section class="section" id="cracker-section">
+  <div class="section-heading"><div><p class="eyebrow">A little holiday cheer</p><h2>Pull for a <em>kind word.</em></h2></div></div>
+  <div style="text-align:center">
+    <button type="button" id="cracker" aria-label="Pull the Christmas cracker" style="background:none;border:0;cursor:pointer;width:100%;max-width:420px">
+      <svg viewBox="0 0 400 100" width="100%" aria-hidden="true">
+        <g id="cracker-left"><path d="M5 20L55 40V60L5 80L18 50Z" fill="#88a0bd"/><path d="M55 40h12v-22h133v64H67V60H55Z" fill="#88a0bd"/><rect x="150" y="18" width="30" height="64" fill="#f8d595"/></g>
+        <g id="cracker-right"><path d="M395 20L345 40V60L395 80L382 50Z" fill="#88a0bd"/><path d="M345 40h-12v-22H200v64h133V60h12Z" fill="#88a0bd"/><rect x="220" y="18" width="30" height="64" fill="#f8d595"/></g>
+      </svg>
+    </button>
+    <p id="cracker-note" aria-live="polite">Tap the cracker to open your note.</p>
+  </div>
+</section>
+<style>
+  #cracker svg { overflow: visible; }
+  #cracker g { transition: transform .5s; }
+  #cracker.open #cracker-left { transform: translateX(-25px); }
+  #cracker.open #cracker-right { transform: translateX(25px); }
+  #cracker-note { font-size: 1.4rem; }
+</style>
+<script>
+  (function () {
+    var notes = ["You are more than your grades.", "Rest is allowed, even before everything is done.", "Asking for help is a brave thing to do.", "You don’t have to carry it all alone.", "One small step still counts.", "Your worth isn’t measured in deadlines.", "It’s okay to take a break."];
+    var button = document.getElementById('cracker');
+    var note = document.getElementById('cracker-note');
+    button.addEventListener('click', function () {
+      var open = button.classList.toggle('open');
+      note.textContent = open ? notes[Math.floor(Math.random() * notes.length)] : 'Tap the cracker to open your note.';
+    });
+  })();
+</script>
     <section class="section" id="support" aria-labelledby="support-heading">
       <div class="section-heading"><div><p class="eyebrow">Keep this page handy</p><h2 id="support-heading">Find <em>support.</em></h2></div></div>
       <p class="support-intro">You don’t have to wait for things to get worse to reach out. If you need crisis support, use the 988 service for your country. For help with school stress, start with the academic burnout guide or talk with someone you trust.</p>
