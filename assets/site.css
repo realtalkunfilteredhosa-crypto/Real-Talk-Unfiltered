@@ -105,6 +105,7 @@ a:hover .arrow {transform:translate(2px,-2px)}
 .section-heading {margin-bottom:22px;display:flex;justify-content:space-between;align-items:end;gap:18px}
 .section-heading .eyebrow {margin-bottom:9px}
 .section-heading > p {max-width:33ch;color:var(--indigo)}
+.posting-schedule .section-heading {display:grid;grid-template-columns:minmax(0,1.25fr) minmax(260px,.75fr);gap:clamp(18px,3vw,34px);align-items:end}
 .section-heading > .schedule-prompt {display:flex;align-items:center;gap:9px}
 .schedule-prompt .spark {flex:none;margin:0;color:var(--indigo);font-size:2.8rem}
 .chapter-grid {display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:16px}
@@ -254,6 +255,7 @@ a:hover .arrow {transform:translate(2px,-2px)}
   .chapter-grid {grid-template-columns:1fr 1fr}
   .chapter-card:first-child {grid-column:1/-1;min-height:145px}
   .schedule-layout {grid-template-columns:1fr}
+  .posting-schedule .section-heading {grid-template-columns:1fr}
   .schedule-detail {min-height:0}
   .team-grid {grid-template-columns:1fr}
   .profile figure {max-width:145px}
