@@ -206,9 +206,9 @@ a:hover .arrow {transform:translate(2px,-2px)}
 .day-post-count {margin-top:auto;color:var(--indigo);font:700 .56rem/1.2 var(--mono);text-transform:uppercase}
 .calendar-day-icon {width:48px;height:40px;flex:none;margin-top:auto;object-fit:contain;object-position:center}
 .calendar-day.has-posts::after {position:absolute;top:8px;left:8px;width:8px;aspect-ratio:1;background:var(--indigo);clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 94%,50% 71%,21% 94%,32% 57%,2% 35%,39% 35%);content:""}
+.calendar-day.is-today:not([aria-pressed=true]) {box-shadow:inset 0 0 0 1px var(--indigo)}
 .calendar-day[aria-pressed=true] {box-shadow:inset 0 0 0 2px var(--ink)}
 .calendar-day[aria-pressed=true]::after {background:var(--ink)}
-.calendar-day.is-today {outline:1px solid var(--indigo);outline-offset:1px}
 .calendar-legend {display:flex;align-items:center;gap:8px;margin-top:16px;color:var(--indigo);font-size:.82rem}
 .calendar-legend span {width:12px;aspect-ratio:1;background:var(--indigo);clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 94%,50% 71%,21% 94%,32% 57%,2% 35%,39% 35%)}
 .calendar-last-updated {margin-top:5px;color:var(--indigo);font-size:.76rem}
