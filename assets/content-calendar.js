@@ -6,19 +6,40 @@ const posts = [
   { date: "2026-12-07", platform: "Instagram", title: "Kiana introduction", type: "Team introduction", url: "https://www.instagram.com/p/DgqhyIkh57w/?utm_source=ig_web_copy_link&jplx=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==", thumbnail: "/assets/kiana.webp" },
   { date: "2026-12-07", platform: "TikTok", title: "Kiana introduction", type: "Team introduction", url: "https://www.tiktok.com/@realtalkunfiltered_hosa/photo/7716736665447943442?is_from_webapp=1&sender_device=pc&web_id=7710412975547418118" },
   { date: "2026-12-07", platform: "YouTube", title: "Kiana introduction", type: "Community post", url: "https://youtube.com/post/UgkxklIrN0p_3mnobsJYHa9t6R_6hythBm3e?si=UpCynMuTeHtw3yJ_" },
-  { date: "2026-12-08", title: "Alyssa introduction", type: "Team introduction", thumbnail: "/assets/alyssa.webp" },
-  { date: "2026-12-09", title: "Zachary introduction", type: "Team introduction", thumbnail: "/assets/zachary.webp" },
-  { date: "2026-12-10", title: "Deldar introduction", type: "Team introduction", thumbnail: "/assets/deldar.webp" },
-  { date: "2026-12-11", title: "Diana introduction", type: "Team introduction", thumbnail: "/assets/diana.webp" },
-  { date: "2026-12-12", title: "Claire introduction", type: "Team introduction", thumbnail: "/assets/claire.webp" },
-  { date: "2026-12-13", title: "Academic burnout?", type: "Campaign post", thumbnail: "/assets/research-cover.webp" },
-  { date: "2026-12-14", title: "Our posting plan", type: "Campaign post", thumbnail: "/assets/calendar-cover.webp" },
-  { date: "2026-12-15", title: "Life with them", type: "Campaign post" },
-  { date: "2026-12-16", title: "Preparation day", type: "Campaign activity" },
+  { date: "2026-12-08", platform: "Instagram", title: "Alyssa introduction", type: "Team introduction", url: "https://www.instagram.com/p/Dgs2-aPhyao/?utm_source=ig_web_copy_link&fqnt=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==", thumbnail: "/assets/alyssa.webp" },
+  { date: "2026-12-08", platform: "TikTok", title: "Alyssa introduction", type: "Team introduction", url: "https://www.tiktok.com/@realtalkunfiltered_hosa/photo/7717110964260293896?is_from_webapp=1&sender_device=pc&web_id=7710412975547418118" },
+  { date: "2026-12-08", platform: "YouTube", title: "Alyssa introduction", type: "Community post", url: "https://youtube.com/post/UgkxPApc3ZmCPkNYn9OonHDH1mbSBKJjaFsO?si=k2SLoTuGq4BRgU3k" },
+  { date: "2026-12-09", platform: "Instagram", title: "Zachary introduction", type: "Team introduction", url: "https://www.instagram.com/p/DgvgHbMSdsR/?utm_source=ig_web_copy_link&fqnt=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==", thumbnail: "/assets/zachary.webp" },
+  { date: "2026-12-09", platform: "TikTok", title: "Zachary introduction", type: "Team introduction", url: "https://www.tiktok.com/@realtalkunfiltered_hosa/photo/7717488404262325512?is_from_webapp=1&sender_device=pc" },
+  { date: "2026-12-09", platform: "YouTube", title: "Zachary introduction", type: "Community post", url: "https://youtube.com/post/UgkxGoungiVjBYmzLdlGszEYmX9CTgvb8NSz?si=j7Ug_lx-xhxEYLei" },
+  { date: "2026-12-10", platform: "Instagram", title: "Deldar introduction", type: "Team introduction", url: "https://www.instagram.com/p/Dgyrv9yB1gu/?utm_source=ig_web_copy_link&dmpr=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==", thumbnail: "/assets/deldar.webp" },
+  { date: "2026-12-10", platform: "TikTok", title: "Deldar introduction", type: "Team introduction", url: "https://www.tiktok.com/@realtalkunfiltered_hosa/photo/7717870416085159176?is_from_webapp=1&sender_device=pc&web_id=7710412975547418118" },
+  { date: "2026-12-10", platform: "YouTube", title: "Deldar introduction", type: "Community post", url: "https://youtube.com/post/UgkxiLs7Q70S-X_FL0iq_OZfAcsZcRvQdip3?si=hyeoZnV6b5GY5Zpj" },
+  { date: "2026-12-11", platform: "Instagram", title: "Diana introduction", type: "Team introduction", url: "https://www.instagram.com/p/Dg1PH6PhKbq/?utm_source=ig_web_copy_link&bqrl=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==", thumbnail: "/assets/diana.webp" },
+  { date: "2026-12-11", platform: "TikTok", title: "Diana introduction", type: "Team introduction", url: "https://www.tiktok.com/@realtalkunfiltered_hosa/photo/7718214008678993159?is_from_webapp=1&sender_device=pc&web_id=7710412975547418118" },
+  { date: "2026-12-11", platform: "YouTube", title: "Diana introduction", type: "Community post", url: "https://youtube.com/post/UgkxZ5aGQZAJw7c2NpKtnKUcnkrgtbCOyr7E?si=I8jY5Bj1vkB-olzm" },
+  { date: "2026-12-12", platform: "Instagram", title: "Claire introduction", type: "Team introduction", url: "https://www.instagram.com/p/Dg21elDyU4f/?utm_source=ig_web_copy_link&jplx=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==", thumbnail: "/assets/claire.webp" },
+  { date: "2026-12-12", platform: "TikTok", title: "Claire introduction", type: "Team introduction", url: "https://www.tiktok.com/@realtalkunfiltered_hosa/photo/7718474247978372370?is_from_webapp=1&sender_device=pc&web_id=7710412975547418118" },
+  { date: "2026-12-12", platform: "YouTube", title: "Claire introduction", type: "Community post", url: "https://youtube.com/post/UgkxDjhHRELY04Ipx6ZV-O28WTzmP23E4Ro6?si=611CLIWsYJb4rp3a" },
+  { date: "2026-12-13", platform: "Instagram", title: "What is Academic Burnout?", type: "Campaign post", url: "https://www.instagram.com/p/Dg5b3chEvsH/?utm_source=ig_web_copy_link&dmpr=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==", thumbnail: "/assets/research-cover.webp" },
+  { date: "2026-12-13", platform: "TikTok", title: "What is Academic Burnout?", type: "Campaign post", url: "https://www.tiktok.com/@realtalkunfiltered_hosa/photo/7718844753806150920?is_from_webapp=1&sender_device=pc&web_id=7710412975547418118" },
+  { date: "2026-12-13", platform: "YouTube", title: "What is Academic Burnout?", type: "Community post", url: "https://youtube.com/post/Ugkx8ZcXpq6zaVCFbH9w__1kyBrn_ioVZT7F?si=62769EIiI4xHpVcx" },
+  { date: "2026-12-14", platform: "Instagram", title: "What is our posting schedule?", type: "Campaign post", url: "https://www.instagram.com/p/Dg88_S0EbY_/?utm_source=ig_web_copy_link&jplx=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==", thumbnail: "/assets/calendar-cover.webp" },
+  { date: "2026-12-14", platform: "TikTok", title: "What is our posting schedule?", type: "Campaign post", url: "https://www.tiktok.com/@realtalkunfiltered_hosa/photo/7719344956812348680?is_from_webapp=1&sender_device=pc&web_id=7710412975547418118" },
+  { date: "2026-12-14", platform: "YouTube", title: "What is our posting schedule?", type: "Community post", url: "https://youtube.com/post/Ugkxvx4UYxR2WIYZvV9BCD-FQhpuphvuV9f1?si=Bd4gsL2YnOafvsJD" },
+  { date: "2026-12-15", title: "Preparation day", type: "Campaign activity", description: "We were preparing, editing, and making videos and posts." },
+  { date: "2026-12-16", platform: "Instagram", title: "Life with them", type: "Video", url: "https://www.instagram.com/reel/DhF97yRBjr9/?utm_source=ig_web_copy_link&hvrq=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==" },
+  { date: "2026-12-16", platform: "TikTok", title: "Life with them", type: "Video", url: "https://www.tiktok.com/@realtalkunfiltered_hosa/video/7720083438379879698?is_from_webapp=1&sender_device=pc&web_id=7710412975547418118" },
+  { date: "2026-12-16", platform: "YouTube", title: "Life with them", type: "Short", url: "https://youtube.com/shorts/O0QyZ_bI-P0?si=gNpsVzjCc2uxht-h" },
   { date: "2026-12-17", title: "Preparation day", type: "Campaign activity" },
-  { date: "2026-12-18", title: "Risk and protective factors", type: "Campaign post", thumbnail: "/assets/research-cover.webp" },
-  { date: "2026-12-20", platform: "Instagram", title: "Video", type: "Video" },
-  { date: "2026-12-21", title: "Details coming soon", type: "Campaign post" },
+  { date: "2026-12-18", title: "Rest day", type: "Campaign activity", description: "We took a mental health break." },
+  { date: "2026-12-19", title: "Preparation day", type: "Campaign activity" },
+  { date: "2026-12-20", platform: "Instagram", title: "Risk and Protective Factors", type: "Campaign slideshow", url: "https://www.instagram.com/p/DhLLIugkfqM/?utm_source=ig_web_copy_link&jplx=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==", thumbnail: "/assets/research-cover.webp" },
+  { date: "2026-12-20", platform: "TikTok", title: "Risk and Protective Factors", type: "Campaign slideshow", url: "https://www.tiktok.com/@realtalkunfiltered_hosa/photo/7721408320543690002?is_from_webapp=1&sender_device=pc&web_id=7710412975547418118" },
+  { date: "2026-12-20", platform: "YouTube", title: "Risk and Protective Factors", type: "Community post", url: "https://youtube.com/post/UgkxAysDWQ4_b6fCzwgzIfngtNUqNoCQ-KYy?si=28W9y_zYDygsC4-u" },
+  { date: "2026-12-21", platform: "Instagram", title: "Low battery study method", type: "Campaign slideshow", url: "https://www.instagram.com/p/DhOkbtGkhWu/?utm_source=ig_web_copy_link&avpt=MzRlODBiNWFlZA==" },
+  { date: "2026-12-21", platform: "TikTok", title: "Low battery study method", type: "Campaign slideshow", url: "https://www.tiktok.com/@realtalkunfiltered_hosa/photo/7721889441455049992?is_from_webapp=1&sender_device=pc&web_id=7710412975547418118" },
+  { date: "2026-12-21", platform: "YouTube", title: "Low battery study method", type: "Community post", url: "https://youtube.com/post/UgkxPFC0U9uYXGilyX2aWQtbpchOYm8w0E54?si=HhDLGZcYX350KhM3" },
   { date: "2026-12-23", title: "Meeting", type: "Campaign activity" },
   { date: "2026-12-25", title: "Details coming soon", type: "Campaign post" },
   { date: "2026-12-31", title: "Details coming soon", type: "Campaign post" },
@@ -124,6 +145,12 @@ function renderPosts(date) {
     const title = document.createElement("h4");
     title.textContent = post.title;
     card.append(header, title);
+    if (post.description) {
+      const description = document.createElement("p");
+      description.className = "post-description";
+      description.textContent = post.description;
+      card.append(description);
+    }
     if (post.url) {
       const link = document.createElement("a");
       link.className = "post-link";

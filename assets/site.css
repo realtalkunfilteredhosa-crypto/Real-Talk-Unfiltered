@@ -221,6 +221,7 @@ a:hover .arrow {transform:translate(2px,-2px)}
 .platform-tag svg {width:14px;height:14px;flex:none}
 .post-type {color:var(--indigo);font:700 .65rem/1.4 var(--mono);letter-spacing:.04em;text-transform:uppercase}
 .post-card h4 {margin:0 0 8px;font:700 1rem/1.3 var(--body);letter-spacing:0}
+.post-description {color:var(--indigo);font-size:.88rem}
 .post-link {display:inline-flex;align-items:center;gap:7px;font-size:.87rem;font-weight:700}
 .post-pending {margin-top:8px;color:var(--indigo);font-size:.82rem}
 .calendar-quote {margin:24px 0 0;padding-top:14px;border-top:1px solid color-mix(in srgb,var(--indigo) 28%,transparent);color:var(--indigo);font:italic 600 1rem/1.45 Fraunces,Georgia,serif;text-align:center}
