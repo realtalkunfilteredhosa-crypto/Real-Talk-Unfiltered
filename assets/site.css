@@ -204,7 +204,7 @@ a:hover .arrow {transform:translate(2px,-2px)}
 .day-number {align-self:flex-end;font:italic 700 1rem/1 var(--display)}
 .day-post-preview {display:-webkit-box;overflow:hidden;color:var(--indigo);font:700 clamp(.55rem,.8vw,.72rem)/1.3 var(--mono);text-transform:uppercase;-webkit-box-orient:vertical;-webkit-line-clamp:3}
 .day-post-count {margin-top:auto;color:var(--indigo);font:700 .56rem/1.2 var(--mono);text-transform:uppercase}
-.calendar-day-thumb {width:100%;height:32px;object-fit:cover}
+.calendar-day-icon {width:48px;height:40px;flex:none;margin-top:auto;object-fit:contain;object-position:center}
 .calendar-day.has-posts::after {position:absolute;top:8px;left:8px;width:8px;aspect-ratio:1;background:var(--indigo);clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 94%,50% 71%,21% 94%,32% 57%,2% 35%,39% 35%);content:""}
 .calendar-day[aria-pressed=true] {box-shadow:inset 0 0 0 2px var(--ink)}
 .calendar-day[aria-pressed=true]::after {background:var(--ink)}

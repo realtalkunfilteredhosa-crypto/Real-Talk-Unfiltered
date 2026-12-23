@@ -45,6 +45,28 @@ const posts = [
   { date: "2026-12-31", title: "Details coming soon", type: "Campaign post" },
 ];
 
+const calendarIcons = new Map([
+  ["2026-12-06", "/assets/calendar-icons/dec-06.png"],
+  ["2026-12-07", "/assets/calendar-icons/dec-07.png"],
+  ["2026-12-08", "/assets/calendar-icons/dec-08.png"],
+  ["2026-12-09", "/assets/calendar-icons/dec-09.png"],
+  ["2026-12-10", "/assets/calendar-icons/dec-10.png"],
+  ["2026-12-11", "/assets/calendar-icons/dec-11.png"],
+  ["2026-12-12", "/assets/calendar-icons/dec-12.png"],
+  ["2026-12-13", "/assets/calendar-icons/dec-13.png"],
+  ["2026-12-14", "/assets/calendar-icons/dec-14.png"],
+  ["2026-12-15", "/assets/calendar-icons/dec-15.png"],
+  ["2026-12-16", "/assets/calendar-icons/dec-16.png"],
+  ["2026-12-17", "/assets/calendar-icons/dec-17.png"],
+  ["2026-12-18", "/assets/calendar-icons/dec-18.png"],
+  ["2026-12-19", "/assets/calendar-icons/dec-19.png"],
+  ["2026-12-20", "/assets/calendar-icons/dec-20.png"],
+  ["2026-12-21", "/assets/calendar-icons/dec-21.png"],
+  ["2026-12-23", "/assets/calendar-icons/dec-23.png"],
+  ["2026-12-25", "/assets/calendar-icons/dec-25.png"],
+  ["2026-12-31", "/assets/calendar-icons/dec-31.png"],
+]);
+
 const monthLabel = document.querySelector("#calendar-month");
 const daysContainer = document.querySelector("#calendar-days");
 const selectedDateLabel = document.querySelector("#selected-date");
@@ -197,6 +219,7 @@ function renderCalendar() {
 
     const date = new Date(year, month, dayNumber);
     const datePosts = postsForDate(date);
+    const calendarIcon = calendarIcons.get(dateKey(date));
     const publishedPosts = datePosts.filter((post) => post.type !== "Campaign activity");
     const dayButton = document.createElement("button");
     dayButton.className = `calendar-day calendar-tone-${(Math.floor(cell / 7) + cell % 7) % 2 ? "b" : "a"}`;
@@ -210,20 +233,20 @@ function renderCalendar() {
       preview.className = "day-post-preview";
       preview.textContent = datePosts[0].title;
       dayButton.append(preview);
-      if (datePosts[0].thumbnail) {
-        const thumbnail = document.createElement("img");
-        thumbnail.className = "calendar-day-thumb";
-        thumbnail.src = datePosts[0].thumbnail;
-        thumbnail.alt = "";
-        thumbnail.loading = "lazy";
-        dayButton.append(thumbnail);
-      }
       if (datePosts.length > 1) {
         const count = document.createElement("span");
         count.className = "day-post-count";
         count.textContent = `+${datePosts.length - 1} more`;
         dayButton.append(count);
       }
+    }
+    if (calendarIcon) {
+      const icon = document.createElement("img");
+      icon.className = "calendar-day-icon";
+      icon.src = calendarIcon;
+      icon.alt = "";
+      icon.loading = "lazy";
+      dayButton.append(icon);
     }
     dayButton.setAttribute("aria-label", `${dateFormatter.format(date)}${publishedPosts.length ? `, ${publishedPosts.length} ${publishedPosts.length === 1 ? "post" : "posts"}` : ""}`);
     dayButton.setAttribute("aria-pressed", String(dateKey(date) === dateKey(selectedDate)));
