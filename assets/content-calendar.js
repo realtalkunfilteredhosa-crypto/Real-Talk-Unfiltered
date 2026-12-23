@@ -268,7 +268,35 @@ function changeMonth(offset) {
   renderPosts(selectedDate);
 }
 
+async function renderLastUpdated() {
+  const updatedLabel = document.querySelector("#calendar-last-updated");
+  try {
+    const response = await fetch(
+      "https://api.github.com/repos/realtalkunfilteredhosa-crypto/realtalkunfilteredhosa-crypto.github.io/commits?path=assets%2Fcontent-calendar.js&per_page=1",
+      { headers: { Accept: "application/vnd.github+json" }, cache: "no-store" },
+    );
+    if (!response.ok) throw new Error(`GitHub API returned ${response.status}`);
+
+    const commits = await response.json();
+    const updatedAt = commits[0]?.commit?.committer?.date ?? commits[0]?.commit?.author?.date;
+    if (!updatedAt) throw new Error("No calendar data update date was found");
+
+    const updatedDate = new Date(updatedAt);
+    updatedLabel.dateTime = updatedDate.toISOString();
+    updatedLabel.textContent = new Intl.DateTimeFormat("en", {
+      month: "long",
+      day: "numeric",
+      year: "numeric",
+      timeZone: "UTC",
+    }).format(updatedDate);
+  } catch (error) {
+    console.error("Could not load the content calendar's last-updated date.", error);
+    updatedLabel.textContent = "Date unavailable";
+  }
+}
+
 previousMonthButton.addEventListener("click", () => changeMonth(-1));
 nextMonthButton.addEventListener("click", () => changeMonth(1));
 renderCalendar();
 renderPosts(selectedDate);
+renderLastUpdated();

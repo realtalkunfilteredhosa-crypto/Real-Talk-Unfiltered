@@ -210,7 +210,8 @@ a:hover .arrow {transform:translate(2px,-2px)}
 .calendar-day[aria-pressed=true]::after {background:var(--ink)}
 .calendar-day.is-today {outline:1px solid var(--indigo);outline-offset:1px}
 .calendar-legend {display:flex;align-items:center;gap:8px;margin-top:16px;color:var(--indigo);font-size:.82rem}
-.calendar-legend span {width:7px;aspect-ratio:1;border-radius:50%;background:var(--indigo)}
+.calendar-legend span {width:12px;aspect-ratio:1;background:var(--indigo);clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 94%,50% 71%,21% 94%,32% 57%,2% 35%,39% 35%)}
+.calendar-last-updated {margin-top:5px;color:var(--indigo);font-size:.76rem}
 .schedule-detail {position:relative;min-height:300px;padding:clamp(32px,4vw,46px) clamp(18px,2.5vw,28px) 24px;border:1px solid color-mix(in srgb,#b36e89 30%,var(--paper));background-color:#f8e0e9;background-image:linear-gradient(rgba(160,88,116,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(160,88,116,.12) 1px,transparent 1px);background-size:25px 25px;box-shadow:5px 6px 0 var(--shadow)}
 .schedule-detail::before {position:absolute;top:-9px;left:38%;width:24%;height:19px;background:repeating-linear-gradient(123deg,#f49a44 0 2px,#ffac56 2px 6px);content:"";clip-path:polygon(2% 0,98% 0,96% 17%,100% 34%,96% 51%,100% 68%,96% 84%,98% 100%,0 96%,4% 78%,0 61%,4% 44%,0 27%,4% 10%)}
 .schedule-detail > .eyebrow {margin-bottom:10px}
