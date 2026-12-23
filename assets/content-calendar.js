@@ -31,9 +31,9 @@ const posts = [
   { date: "2026-12-16", platform: "Instagram", title: "Life with them", type: "Video", url: "https://www.instagram.com/reel/DhF97yRBjr9/?utm_source=ig_web_copy_link&hvrq=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==" },
   { date: "2026-12-16", platform: "TikTok", title: "Life with them", type: "Video", url: "https://www.tiktok.com/@realtalkunfiltered_hosa/video/7720083438379879698?is_from_webapp=1&sender_device=pc&web_id=7710412975547418118" },
   { date: "2026-12-16", platform: "YouTube", title: "Life with them", type: "Short", url: "https://youtube.com/shorts/O0QyZ_bI-P0?si=gNpsVzjCc2uxht-h" },
-  { date: "2026-12-17", title: "Preparation day", type: "Campaign activity" },
+  { date: "2026-12-17", title: "Preparation day", type: "Campaign activity", description: "We were preparing, editing, and making videos and posts." },
   { date: "2026-12-18", title: "Rest day", type: "Campaign activity", description: "We took a mental health break." },
-  { date: "2026-12-19", title: "Preparation day", type: "Campaign activity" },
+  { date: "2026-12-19", title: "Preparation day", type: "Campaign activity", description: "We were preparing, editing, and making videos and posts." },
   { date: "2026-12-20", platform: "Instagram", title: "Risk and Protective Factors", type: "Campaign slideshow", url: "https://www.instagram.com/p/DhLLIugkfqM/?utm_source=ig_web_copy_link&jplx=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==", thumbnail: "/assets/research-cover.webp" },
   { date: "2026-12-20", platform: "TikTok", title: "Risk and Protective Factors", type: "Campaign slideshow", url: "https://www.tiktok.com/@realtalkunfiltered_hosa/photo/7721408320543690002?is_from_webapp=1&sender_device=pc&web_id=7710412975547418118" },
   { date: "2026-12-20", platform: "YouTube", title: "Risk and Protective Factors", type: "Community post", url: "https://youtube.com/post/UgkxAysDWQ4_b6fCzwgzIfngtNUqNoCQ-KYy?si=28W9y_zYDygsC4-u" },
@@ -189,7 +189,7 @@ function renderCalendar() {
     const dayNumber = cell - firstWeekday + 1;
     if (dayNumber < 1 || dayNumber > daysInMonth) {
       const blank = document.createElement("span");
-      blank.className = "calendar-empty-day";
+      blank.className = `calendar-empty-day calendar-tone-${(Math.floor(cell / 7) + cell % 7) % 2 ? "b" : "a"}`;
       blank.setAttribute("aria-hidden", "true");
       daysContainer.append(blank);
       continue;
@@ -198,7 +198,7 @@ function renderCalendar() {
     const date = new Date(year, month, dayNumber);
     const datePosts = postsForDate(date);
     const dayButton = document.createElement("button");
-    dayButton.className = "calendar-day";
+    dayButton.className = `calendar-day calendar-tone-${(Math.floor(cell / 7) + cell % 7) % 2 ? "b" : "a"}`;
     dayButton.type = "button";
     const number = document.createElement("span");
     number.className = "day-number";
