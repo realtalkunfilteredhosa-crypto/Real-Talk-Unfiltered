@@ -197,6 +197,7 @@ function renderCalendar() {
 
     const date = new Date(year, month, dayNumber);
     const datePosts = postsForDate(date);
+    const publishedPosts = datePosts.filter((post) => post.type !== "Campaign activity");
     const dayButton = document.createElement("button");
     dayButton.className = `calendar-day calendar-tone-${(Math.floor(cell / 7) + cell % 7) % 2 ? "b" : "a"}`;
     dayButton.type = "button";
@@ -224,9 +225,9 @@ function renderCalendar() {
         dayButton.append(count);
       }
     }
-    dayButton.setAttribute("aria-label", `${dateFormatter.format(date)}${datePosts.length ? `, ${datePosts.length} ${datePosts.length === 1 ? "post" : "posts"}` : ""}`);
+    dayButton.setAttribute("aria-label", `${dateFormatter.format(date)}${publishedPosts.length ? `, ${publishedPosts.length} ${publishedPosts.length === 1 ? "post" : "posts"}` : ""}`);
     dayButton.setAttribute("aria-pressed", String(dateKey(date) === dateKey(selectedDate)));
-    if (datePosts.length) dayButton.classList.add("has-posts");
+    if (publishedPosts.length) dayButton.classList.add("has-posts");
     if (dateKey(date) === dateKey(today)) dayButton.classList.add("is-today");
     dayButton.addEventListener("click", () => {
       selectedDate = date;
