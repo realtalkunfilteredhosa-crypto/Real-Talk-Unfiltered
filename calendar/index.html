@@ -22,6 +22,21 @@
       <span class="board-spark" aria-hidden="true"><span class="spark" aria-hidden="true"></span></span>
     </figure>
     </section>
+    <section class="section" aria-labelledby="posts-heading">
+  <div class="section-heading"><div><p class="eyebrow">Some of our work</p><h2 id="posts-heading">Browse through <em>our posts.</em></h2></div></div>
+  <div id="post-track" style="display:flex; gap:16px; overflow-x:auto; scroll-snap-type:x mandatory; padding-bottom:12px;">
+    <img class="post-slide" src="/assets/post-study.png" alt="Part of post carousel explaining the Low Battery Study Method: match your workload to your energy, using small steps and short sessions.">
+    <img class="post-slide" src="/assets/post-schedule.png" alt="Post with a team photo asking “Whats our posting schedule?” and inviting people to find us on YouTube, TikTok and our website.">
+    <img class="post-slide" src="/assets/post-intro.jpeg" alt="Team introduction post for Deldar, with hobbies, goals and fun facts.">
+  </div>
+  <div class="actions">
+    <button type="button" class="button secondary" onclick="document.getElementById('post-track').scrollBy({left:-340, behavior:'smooth'})">← Previous</button>
+    <button type="button" class="button" onclick="document.getElementById('post-track').scrollBy({left:340, behavior:'smooth'})">Next →</button>
+  </div>
+</section>
+<style>
+  .post-slide { flex: 0 0 min(320px, 85%); width: min(320px, 85%); height: 420px; object-fit: contain; scroll-snap-align: start; }
+</style>
     <section class="section posting-schedule" aria-labelledby="schedule-heading">
       <div class="section-heading">
         <div><p class="eyebrow">From our socials</p><h2 id="schedule-heading">The posting <em>schedule.</em></h2></div>
