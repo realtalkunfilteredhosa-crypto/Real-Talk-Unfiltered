@@ -63,35 +63,91 @@
       .catch(function () { button.textContent = 'Select the text to copy'; });
   });
 </script>
-<section class="section" id="cracker-section">
-  <div class="section-heading"><div><p class="eyebrow">A little holiday cheer</p><h2>Pull for an <em>affirmation</em></h2></div></div>
+<section class="section" id="cracker-section" aria-labelledby="season-heading">
+  <div class="section-heading"><div><p class="eyebrow" id="season-eyebrow">A little holiday cheer</p><h2 id="season-heading">Open an <em>affirmation</em></h2></div></div>
   <div style="text-align:center">
-    <button type="button" id="cracker" aria-label="Pull the Christmas cracker" style="background:none;border:0;cursor:pointer;width:100%;max-width:420px">
-      <svg viewBox="0 0 400 100" width="100%" aria-hidden="true">
-        <g id="cracker-left"><path d="M5 20L55 40V60L5 80L18 50Z" fill="#88a0bd"/><path d="M55 40h12v-22h133v64H67V60H55Z" fill="#88a0bd"/><rect x="150" y="18" width="30" height="64" fill="#f8d595"/></g>
-        <g id="cracker-right"><path d="M395 20L345 40V60L395 80L382 50Z" fill="#88a0bd"/><path d="M345 40h-12v-22H200v64h133V60h12Z" fill="#88a0bd"/><rect x="220" y="18" width="30" height="64" fill="#f8d595"/></g>
+    <button type="button" id="cracker" aria-describedby="cracker-note">
+      <!-- Winter: Christmas cracker -->
+      <svg data-season="winter" viewBox="0 0 400 140" aria-hidden="true">
+        <g class="pull-left"><path d="M5 40L55 60V80L5 100L18 70Z M55 60h12v-22h133v64H67V80H55Z" fill="#88a0bd"/><rect x="150" y="38" width="30" height="64" fill="#f8d595"/></g>
+        <g class="pull-right"><path d="M395 40L345 60V80L395 100L382 70Z M345 60h-12v-22H200v64h133V80h12Z" fill="#88a0bd"/><rect x="220" y="38" width="30" height="64" fill="#f8d595"/></g>
+      </svg>
+      <!-- Spring: flower -->
+      <svg data-season="spring" viewBox="0 0 400 140" aria-hidden="true" hidden>
+        <g transform="translate(200 70)">
+          <g class="bloom" fill="#88a0bd">
+            <ellipse cy="-36" rx="19" ry="30"/><ellipse cy="-36" rx="19" ry="30" transform="rotate(60)"/>
+            <ellipse cy="-36" rx="19" ry="30" transform="rotate(120)"/><ellipse cy="-36" rx="19" ry="30" transform="rotate(180)"/>
+            <ellipse cy="-36" rx="19" ry="30" transform="rotate(240)"/><ellipse cy="-36" rx="19" ry="30" transform="rotate(300)"/>
+          </g>
+          <circle r="22" fill="#f8d595"/>
+        </g>
+      </svg>
+      <!-- Summer: sun -->
+      <svg data-season="summer" viewBox="0 0 400 140" aria-hidden="true" hidden>
+        <g transform="translate(200 70)">
+          <g class="rays" stroke="#e9b44c" stroke-width="8" stroke-linecap="round">
+            <path d="M0-48V-64M0 48V64M-48 0H-64M48 0H64M34-34L45-45M-34-34L-45-45M34 34L45 45M-34 34L-45 45"/>
+          </g>
+          <circle r="36" fill="#f8d595"/>
+        </g>
+      </svg>
+      <!-- Fall: leaf -->
+      <svg data-season="fall" viewBox="0 0 400 140" aria-hidden="true" hidden>
+        <g class="leaf">
+          <path d="M200 8C250 30 262 85 200 120C138 85 150 30 200 8Z" fill="#c9824a"/>
+          <path d="M200 28V136M200 60l22-16M200 60l-22-16M200 88l26-18M200 88l-26-18" stroke="#f8d595" stroke-width="4" fill="none" stroke-linecap="round"/>
+        </g>
       </svg>
     </button>
-    <p id="cracker-note" aria-live="polite">Tap the cracker to open your note.</p>
+    <p id="cracker-note" aria-live="polite"></p>
   </div>
 </section>
 <style>
-  #cracker svg { overflow: visible; }
-  #cracker g { transition: transform .5s; }
-  #cracker.open #cracker-left { transform: translateX(-25px); }
-  #cracker.open #cracker-right { transform: translateX(25px); }
-  #cracker-note { font-size: 1.4rem; }
-  #cracker-note.is-open { font-style: italic; }
+  #cracker { background:none; border:0; padding:0; cursor:pointer; width:100%; max-width:420px; }
+  #cracker svg { width:100%; overflow:visible; }
+  #cracker svg[hidden] { display:none; }
+  #cracker .pull-left, #cracker .pull-right, #cracker .bloom, #cracker .rays, #cracker .leaf { transition:transform .6s; }
+  #cracker .bloom { transform:scale(.7); }
+  #cracker .leaf { transform-origin:200px 130px; }
+  #cracker.open .pull-left { transform:translateX(-25px); }
+  #cracker.open .pull-right { transform:translateX(25px); }
+  #cracker.open .bloom { transform:scale(1) rotate(30deg); }
+  #cracker.open .rays { transform:rotate(45deg) scale(1.12); }
+  #cracker.open .leaf { transform:rotate(18deg); }
+  #cracker-note { font-size:1.4rem; }
+  #cracker-note.is-open { font-style:italic; }
+  @media (prefers-reduced-motion: reduce) { #cracker * { transition:none !important; } }
 </style>
 <script>
   (function () {
     var notes = ["You are more than your grades.", "Rest is allowed, even before everything is done.", "Asking for help is a brave thing to do.", "You don’t have to carry it all alone.", "One small step still counts.", "Your worth isn’t measured in deadlines.", "It’s okay to take a break."];
+    var seasons = {
+      winter: { eyebrow: "A little holiday cheer", label: "Pull the Christmas cracker", prompt: "Tap the cracker to open your note." },
+      spring: { eyebrow: "A little spring lift", label: "Open the flower", prompt: "Tap the flower to open your note." },
+      summer: { eyebrow: "A little summer sunshine", label: "Tap the sun", prompt: "Tap the sun to open your note." },
+      fall: { eyebrow: "A little autumn comfort", label: "Turn over the leaf", prompt: "Tap the leaf to open your note." }
+    };
+    // Months run 0 (January) to 11 (December).
+    var byMonth = ["winter","winter","spring","spring","spring","summer","summer","summer","fall","fall","fall","winter"];
+    // To preview a season, add ?season=spring (or summer, fall, winter) to the page address.
+    var preview = new URLSearchParams(location.search).get('season');
+    var season = Object.prototype.hasOwnProperty.call(seasons, preview) ? preview : byMonth[new Date().getMonth()];
+    var text = seasons[season];
+
     var button = document.getElementById('cracker');
     var note = document.getElementById('cracker-note');
+    button.querySelectorAll('svg').forEach(function (art) {
+      art.toggleAttribute('hidden', art.getAttribute('data-season') !== season);
+    });
+    document.getElementById('season-eyebrow').textContent = text.eyebrow;
+    button.setAttribute('aria-label', text.label);
+    note.textContent = text.prompt;
+
     button.addEventListener('click', function () {
       var open = button.classList.toggle('open');
       note.classList.toggle('is-open', open);
-      note.textContent = open ? notes[Math.floor(Math.random() * notes.length)] : 'Tap the cracker to open your note.';
+      note.textContent = open ? notes[Math.floor(Math.random() * notes.length)] : text.prompt;
     });
   })();
 </script>
